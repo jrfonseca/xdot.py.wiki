@@ -1,0 +1,38 @@
+// Control flow graph of a factorial function, compiled to x86 and decompiled
+// back into a simple three-address intermediate representation.
+digraph factorial {
+	node [shape=box, fontname=Arial, fontsize=10, height=0.3];
+	edge [fontname=Arial, fontsize=10];
+
+	entry [label="", shape=circle, style=filled, fillcolor=black, width=0.3, height=0.3];
+	exit [label="", shape=doublecircle, style=filled, fillcolor=black, width=0.3, height=0.3];
+
+	n0 [label="signed int factorial(signed int eax)"];
+	n1 [label="tmp1 = eax & eax"];
+	n2 [label="zf = tmp1 == 0"];
+	n3 [label="!zf", shape=diamond];
+	n4 [label="goto .L2"];
+	n5 [label="edx = 1"];
+	n6 [label=".L2:"];
+	n7 [label="goto .L4"];
+	n8 [label="edx = 1"];
+	n9 [label=".L5:"];
+	n10 [label="edx = edx * eax"];
+	n11 [label="eax = eax - 1"];
+	n12 [label="zf = eax == 0"];
+	n13 [label="!zf", shape=diamond];
+	n14 [label="goto .L5"];
+	n15 [label=".L4:"];
+	n16 [label="eax = edx"];
+	n17 [label="return eax"];
+
+	entry -> n0 -> n1 -> n2 -> n3;
+	n3 -> n4 [label="True"];
+	n3 -> n5 [label="False"];
+	n4 -> n6 -> n8 -> n9 -> n10 -> n11 -> n12 -> n13;
+	n5 -> n7 -> n15;
+	n13 -> n14 [label="True"];
+	n13 -> n15 [label="False"];
+	n14 -> n9;
+	n15 -> n16 -> n17 -> exit;
+}
